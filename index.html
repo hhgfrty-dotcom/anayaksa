@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아나약사 홈페이지</title>
+<style>
+/* VOICE  everyday, calm and trustworthy, a pharmacist talking to friends
+   IDEA   a pharmacy pill-packet roll (약포지): every page is one labelled sachet of advice
+   PICTURE a long strip of printed sachets (아침·점심·저녁·자기 전) with pills inside, across the hero
+   COLOUR white ground, deep trust-blue hero band, sky panels, blush and mint pills for warmth
+   TYPE   Apple system font (SF / Apple SD Gothic Neo)
+   LAYOUT laptop: title + search over the full-width sachet strip; phone: title, strip, search, list */
+:root{color-scheme:light dark;--hl:light-dark(#ffe58a,#7a5f12);--bg:light-dark(#ffffff,#0f1522);--ink:light-dark(#18202e,#eef2f8);--soft:light-dark(#566173,#aab4c4);--line:light-dark(#e3e9f2,#26304a);--berry:#1d3b6e;--link:light-dark(#1f4fa3,#9cc0ff);--blush:#f6bfd0;--mint:#bfe6d8;--panel:light-dark(#f2f6fc,#172033)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--link)}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,64px)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(22px,2.6vw,30px)}
+h3{font-size:19px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-weight:700;font-size:19px}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--panel)}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+nav.menu a[aria-current=page]{background:var(--panel);color:var(--link)}
+.hero{background:var(--berry);color:#f4f8ff}
+.hero .wrap{display:grid;gap:22px;padding-block:clamp(32px,5vw,64px) 0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:end}
+.intro .txt{display:grid;gap:22px}
+.portrait{width:clamp(150px,20vw,230px);aspect-ratio:4/5;object-fit:cover;border-radius:24px 24px 0 0;align-self:end;margin-bottom:-22px;box-shadow:0 0 0 6px #ffffff1f}
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.me img{width:clamp(120px,18vw,180px);aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.hero p.lead{max-width:640px;color:#d6e3fa;margin:0;font-size:17px}
+.hero h1{color:#fff}
+.search{display:flex;gap:8px;max-width:560px}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:14px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;min-height:48px}
+.search input::placeholder{color:#c9d8f3}
+.search input:focus{outline:2px solid var(--blush);outline-offset:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.three div{background:var(--panel);border-radius:18px;padding:20px}
+.three b{display:block;font-weight:700;font-size:18px;margin-bottom:4px}
+.three p{margin:0;color:var(--soft);font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.row a{font-weight:500;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--link);transform:translateY(-2px)}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{align-self:flex-start;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;background:var(--panel);color:var(--link)}
+.meta{font-size:13px;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.chips button:focus-visible,.card:focus-visible,nav.menu a:focus-visible,.btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.kakao{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.kakao p{margin:8px 0 0;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--berry);color:#fff;text-decoration:none;font-weight:700;border:0;font-size:16px}
+.btn.ghost{background:transparent;color:var(--link);border:1px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+article{max-width:720px;margin:0 auto}
+article .tagline{color:var(--soft);font-size:14px;margin-bottom:10px}
+article .sum{margin:18px 0;padding:18px 20px;border-radius:16px;background:var(--panel);font-size:16px}
+article h2{margin:40px 0 14px;font-size:24px}
+article p{margin:0 0 14px}
+.q{font-weight:700;font-size:21px;margin:28px 0 8px}
+.scroll{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.yes{color:light-dark(#18794e,#7fd8b0);font-weight:700;white-space:nowrap}
+.no{color:light-dark(#b42318,#ff9b8f);font-weight:700;white-space:nowrap}
+.note{border-left:3px solid var(--blush);padding:4px 0 4px 16px;margin:0 0 16px}
+.note b{display:block}
+.warn{background:light-dark(#fff5f3,#2a1b1d);border-radius:16px;padding:18px 20px;margin:24px 0}
+.warn ul,.box ul{margin:6px 0 0;padding-left:20px}
+.box{background:var(--berry);color:#f4f8ff;border-radius:18px;padding:20px 22px;margin:28px 0}
+.box h3{color:#fff;margin-bottom:6px}
+.checked{margin:12px 0 0;font-size:14px;color:light-dark(#18794e,#7fd8b0);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.stats div{background:var(--panel);border-radius:18px;padding:18px 20px}
+.stats b{display:block;font-size:clamp(26px,3.4vw,36px);color:var(--link);line-height:1.1;white-space:nowrap}
+.stats span{font-size:14px;color:var(--soft)}
+.dms{columns:2 340px;column-gap:16px;max-width:900px}
+.dms img{width:100%;display:block;margin:0 0 16px;border-radius:16px;border:1px solid var(--line);break-inside:avoid}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.quotes figure{margin:0;padding:22px;border-radius:18px;border:1px solid var(--line)}
+.quotes blockquote{margin:0 0 10px;font-size:16px}
+.quotes figcaption{font-size:13px;color:var(--soft)}
+.story{list-style:none;padding:0 0 0 18px;margin:0 0 12px;border-left:2px solid var(--line);display:grid;gap:16px}
+.story li{position:relative}
+.story li::before{content:"";position:absolute;left:-25px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--link)}
+.story b{display:block;color:var(--link)}
+.career{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.career li{display:flex;gap:12px;align-items:baseline}
+.career li b{flex:none;width:5.5em;color:var(--link)}
+.lic{border-radius:14px;border:1px solid var(--line);width:100%;max-width:340px;display:block}
+.copy{font-size:13px;color:var(--soft);background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:16px}
+.src{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:32px}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 .12em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.box mark{--hl:#ffffff33}
+.prose{max-width:680px}
+.prose p,article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+.prose h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:44px 0 16px}
+.prose h2::before{content:"";width:4px;height:1.05em;border-radius:2px;background:var(--link)}
+.prose ul{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:12px}
+.prose li{position:relative;padding:14px 16px 14px 44px;background:var(--panel);border-radius:14px;line-height:1.7}
+.prose li::before{content:"✓";position:absolute;left:16px;top:14px;color:var(--link);font-weight:700}
+.prose .lead{font-size:19px;color:var(--soft);line-height:1.75}
+.pull{margin:28px 0;padding:22px 24px;border-radius:18px;background:var(--berry);color:#f4f8ff;font-size:clamp(18px,2.2vw,21px);font-weight:600;line-height:1.6}
+.pull mark{--hl:#f6bfd066}
+article ul{line-height:1.8}
+article li{margin-bottom:6px}
+.slider{max-width:760px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;margin:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;background:var(--panel);border-radius:20px;padding:clamp(12px,3vw,28px);min-height:320px}
+.slide img{max-height:520px;width:auto;max-width:100%;border-radius:14px;border:1px solid var(--line);background:#fff}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.arrow:hover:not(:disabled){border-color:var(--link);color:var(--link)}
+.arrow:disabled{opacity:.35;cursor:default}
+.arrow:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.count{font-size:15px;color:var(--soft);min-width:4em;text-align:center}
+.count b{color:var(--ink)}
+.empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:18px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.about ol{padding-left:20px;margin:8px 0 0}
+.about li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
+.routine-wrap{margin-top:6px}
+.routine-cap{margin:0 0 10px;font-weight:700;color:#fff}
+.routine-note{margin:10px 0 0;font-size:13px;color:#c9d8f3}
+.routine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:-1px}
+.sachet{background:#ffffff1f;border:1px solid #ffffff55;border-bottom:0;border-radius:12px 12px 0 0;padding:0 0 18px;margin-right:6px;position:relative}
+.sachet:not(:last-child)::after{content:"";position:absolute;right:-4px;top:8px;bottom:8px;border-right:1px dashed #ffffff73}
+.sh{display:flex;justify-content:space-between;gap:8px;background:#ffffffe8;border-radius:11px 11px 0 0;padding:8px 14px;color:#1d3b6e;font-size:14px}
+.sh span{color:#1f4fa3;font-weight:700;white-space:nowrap}
+.sub{margin:10px 14px 0;font-size:13px;color:#c9d8f3}
+.sachet ul{list-style:none;margin:10px 0 0;padding:0 14px;display:grid;gap:8px}
+.sachet li{display:flex;align-items:center;gap:10px;color:#fff;font-size:15px;line-height:1.35}
+.sachet .pill{flex:none;width:26px;height:12px;border-radius:7px;box-shadow:inset -10px 0 0 #ffffff66}
+@media (max-width:760px){.routine{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}.sachet{flex:0 0 72%;scroll-snap-align:start}}
+.pill{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.pill{animation:none}.card{transition:none}}
+@media (max-width:600px){.intro{grid-template-columns:minmax(0,1fr)}.portrait{width:120px;border-radius:50%;aspect-ratio:1;object-position:50% 20%;margin:0;order:-1}.me{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.three,.kakao,.about{grid-template-columns:minmax(0,1fr)}.btns{justify-content:flex-start}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px}.stack td::before{content:attr(data-l);color:var(--soft);flex:none}}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:24px">아나약사 홈페이지를 여는 중이에요…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const html = htm.bind(React.createElement);
+const {useState, useEffect} = React;
+const NOTION = id => "https://powerful-hornet-f1e.notion.site/" + id;
+// 면허 2021년 3월 → 2026년 6년차, 2027년 7년차로 해마다 자동
+const YRS = new Date().getFullYear() - 2020;
+const KAKAO = "http://pf.kakao.com/_nWxesn";
+const INSTA = "https://www.instagram.com/ana_yaksa/";
+const QUOTES = [
+ ["성분이랑 용량을 정확하게 설명해주셔서 믿고 먹을 수 있었던 게 제일 컸어요.","공구에 다시 참여해 주신 팔로워님, DM"],
+ ["전에 인슐린저항성 상담드리고 믿고 구매했어요. 이번 공구도 망설임 없이 참여합니다.","상담 후 구매하신 팔로워님, DM"],
+ ["아나약사님 덕분이에요. 망설였던 분들이라면 한번 물어보세요.","오메가3 공구 팔로워님, DM"]
+];
+const CH = [
+ ["인스타그램","@ana_yaksa","매일 올리는 약사 정보 릴스와 공구 소식","https://www.instagram.com/ana_yaksa/"],
+ ["틱톡","@ana_yaksa","짧게 보는 약·영양제 꿀팁, 틱톡 라이브","https://www.tiktok.com/@ana_yaksa"],
+ ["유튜브","@anayaksa8","조금 더 길고 자세한 약사 이야기","https://www.youtube.com/@anayaksa8"],
+ ["글로벌 (영어)","@jina.pharm","해외 팔로워를 위한 영어 스킨케어 채널 (틱톡·유튜브)","https://www.tiktok.com/@jina.pharm"]
+];
+const Channels = () => html`<section class="band" style=${{paddingTop:0}}><div class="wrap">
+  <div class="row"><h2>아나약사 채널</h2></div>
+  <div class="cards">${CH.map(([n,h,d,u])=>html`<a key=${n} class="card" href=${u} target="_blank" rel="noopener"><span class="tag">${n}</span><h3>${h}</h3><p>${d}</p><span class="meta">채널 열기 ↗</span></a>`)}</div>
+</div></section>`;
+
+/* 정보글: 옵시디언 대본을 글로 옮김 */
+const POSTS = [
+{id:"pain", cat:"약 고르기", date:"2026.12.7", min:5,
+ title:"진통제, 세기 말고 '어디가 아프냐'로 고르세요",
+ sum:"두통은 이부프로펜, 오래 가야 하는 생리통·허리·근육통은 나프록센도 편해요, 위가 약하면 아세트아미노펜. 제가 진통제 먹을 때 쓰는 기준이에요.",
+ body:[
+  ["q","진통제는 센 거 먹으면 빨리 낫는 거 아니에요?"],
+  ["p","아니에요. 진통제 공부하는 데 꼬박 하루가 걸렸는데, 결론은 하나였어요. ==통증마다 잘 듣는 성분이 달라요.== 오늘 표는 연구 근거와 제 경험으로 고른 첫 선택일 뿐, 무조건 이걸 드셔야 한다는 뜻은 아니에요."],
+  ["h","통증별로 이렇게 골라요"],
+  ["table",["통증","성분","제품 예시","포인트"],[
+   ["두통","이부프로펜 400mg","탁센400 1캡슐 (애드빌은 200mg이라 2알)","빠르게 듣고 4~6시간 가요"],
+   ["치통","이부프로펜 400mg + 아세트아미노펜 500mg","탁센400 + 타이레놀","두 성분을 같이 먹어도 되는 조합이에요"],
+   ["생리통","이부프로펜 또는 나프록센","탁센 1~2캡슐(250~500mg)","소염진통제끼리 효과는 비슷해요. 나프록센은 12시간 가서 하루 2번이면 돼요"],
+   ["허리·근육통","나프록센 250~500mg","탁센 1~2캡슐","오래 가는 소염 작용, 12시간 간격"],
+   ["편두통","이부프로펜 400mg","탁센400","아프기 시작할 때 바로. 안 들으면 병원에서 트립탄"],
+   ["위가 약할 때","아세트아미노펜","타이레놀","빈속에 먹어도 속이 편해요"]]],
+  ["note","제품은 이해를 돕기 위한 예시예요","성분과 함량이 같다면 다른 제품도 괜찮아요."],
+  ["h","꼭 같이 기억할 것"],
+  ["list",["이부프로펜·나프록센은 둘 다 소염진통제라 ==같이 먹지 않아요.== 하나만 고르세요.","소염진통제는 위에 부담이 있어서 ==식후에 드세요.==","허리 통증에는 ==타이레놀이 거의 효과가 없다==는 메타분석이 있어요. 허리엔 소염진통제 쪽이에요.","아세트아미노펜은 종합감기약에도 들어 있어요. 같이 먹으면 ==하루 총량을 넘기기 쉬워요.=="]],
+  ["warn","이럴 땐 약 말고 병원",["갑자기 망치로 맞은 듯한 생애 최악의 두통","열이 나면서 목이 뻣뻣하거나, 말이 어눌하거나 팔다리에 힘이 빠질 때","두통약을 한 달에 10일 넘게 먹고 있을 때 (약 때문에 생기는 두통일 수 있어요)"]],
+  ["box","한 장 요약",["두통·편두통 → 이부프로펜 400mg, 아프자마자","생리통·허리·근육통 → 오래 가야 하면 나프록센 (하루 2번)","치통 → 이부프로펜 + 아세트아미노펜","위가 약하면 → 아세트아미노펜"]],
+  ["src","근거: Schachtel 1996(두통), Cochrane 2013(이부프로펜+아세트아미노펜 병용), ADA 치과 통증 가이드라인 2024(JADA), Williams 2014 Lancet·Machado 2015 BMJ(요통), Cochrane 2015(일반의약품 진통제), Marjoribanks 2015 Cochrane(생리통), BMJ 2024 편두통 네트워크 메타분석, 약학정보원 제품 정보. 임신, 복용 중인 약, 위장·콩팥 질환에 따라 달라질 수 있으니 약국에서 상담하세요."]
+ ]},
+{id:"period", cat:"사요·안사요", date:"2026.12.7", min:4,
+ title:`${YRS}년차 약사의 생리통약 사요 vs 안사요`,
+ sum:"그날엔큐·게보린은 안 사요. 초록색 탁센, 탁센레이디, 공복용 타이레놀은 사요. 부스코판 플러스는 타이레놀과 같이 먹으면 안 돼요. 광고 아니에요.",
+ body:[
+  ["note","먼저 기준부터","생리통에는 ==소염진통제(NSAIDs)가 1차==예요. 통증 물질(프로스타글란딘)을 줄여 주거든요. 그런데 빈속이거나 위가 약하면 소염진통제가 속을 쓰리게 할 수 있어서, 그럴 때는 ==타이레놀·부스코판 플러스(아세트아미노펜)도 좋은 선택지==입니다."],
+  ["p","매달 그날만 되면 아랫배를 쥐어짜고 허리가 끊어질 것 같아서 손에 잡히는 대로 드셨죠. 어떤 날은 하나도 안 듣고, 어떤 날은 속만 쓰렸던 적 있으실 거예요. 제가 사는 약, 안 사는 약을 이유와 같이 정리했어요."],
+  ["table",["제품","판정","이유"],[
+   ["이지엔6이브","그냥 그래요","이부프로펜 200mg + 부종 완화 성분. 탁센레이디와 비슷한데 마그네슘이 없어요"],
+   ["그날엔큐","안 사요","진통 성분(이부프로펜)이 75mg으로 적고, 진정 성분과 카페인이 섞인 복합제예요"],
+   ["게보린","안 사요","이소프로필안티피린 성분이라 매달 챙겨 먹는 약으로는 비추예요. 15세 미만은 먹으면 안 돼요"],
+   ["탁센 (초록색)","사요","강하고 오래 가요. 다른 소염진통제가 안 듣던 분께"],
+   ["탁센레이디","사요","이부프로펜 200mg에 부종 완화 성분과 마그네슘까지. 아랫배가 붓고 변비 오는 분께"],
+   ["타이레놀","사요","생리통 1순위는 소염진통제(NSAIDs)가 맞아요. 다만 빈속이거나 위가 약하면 소염진통제가 부담돼서, 그럴 땐 타이레놀도 좋은 선택지입니다"],
+   ["부스코판 플러스","사요","같은 이유로 좋은 선택지입니다. 자궁 근육을 풀어주는 성분 + 아세트아미노펜 500mg이라 빈속·위가 약한 분도 쓰기 편해요. 쥐어짜듯 콕콕 아플 때"],
+   ["페인엔젤 레이디 리뉴얼","사요","이부프로펜 + 부종 완화 성분 조합, 리뉴얼로 알 크기가 줄어 삼키기 편해졌어요"]]],
+  ["note","탁센과 탁센레이디, 차이가 꽤 커요","초록색 탁센이 더 강하고 오래 가요. 붓기가 심하면 레이디도 좋아요."],
+  ["warn","꼭 지켜 주세요",["부스코판 플러스와 타이레놀은 같은 성분(아세트아미노펜)이 들어 있어요. ==둘 중 하나만 드세요.==","소염진통제(탁센, 탁센레이디, 이지엔6이브)끼리도 같이 먹지 않아요.","소염진통제는 식후에, 위가 약하면 타이레놀 쪽으로요."]],
+  ["src","약사 개인의 경험과 의견을 담은 정보예요. 증상과 체질에 따라 맞는 약이 다르니 구매 전 약사와 꼭 상담하세요. 광고나 협찬이 아니에요."]
+ ]},
+{id:"rhinitis", cat:"사요·안사요", date:"2026.12.7", min:3,
+ title:"비염약 사요 vs 안사요, 졸림·입마름 기준으로",
+ sum:"지르텍·액티피드·그린노즈는 안 사요. 맑은 콧물엔 소청룡탕, 낮에는 알레그라, 작은 알약은 클라리틴.",
+ body:[
+  ["p","==효과, 졸림, 입 마름==, 그리고 일상생활에 미치는 영향을 기준으로 봤어요. 저장해 두고 약국 갈 때 꺼내 보세요."],
+  ["table",["제품","판정","이유"],[
+   ["지르텍","안 사요","세티리진 10mg 단일 성분. 같은 성분·함량 약이 많은데 가격이 비싼 편이에요"],
+   ["액티피드","안 사요","비염에 먹기엔 너무 졸리고 입이 말라요. 비행기 탈 때 귀 먹먹함엔 도움돼요"],
+   ["그린노즈 (에스캡슐)","안 사요","입이 바짝 마르고 무기력해져요(벨라돈나 + 졸린 항히스타민). 꽉 막힌 코의 최후 수단으로만"],
+   ["소청룡탕","사요","맑은 콧물이 줄줄, 재채기가 터질 때. 끈적한 노란 콧물엔 비추. 마황이 있어 고혈압·심장질환·임신 중이면 상담 먼저"],
+   ["알레그라정","사요","낮에 일하거나 운전할 때. 식전에 물과 드시고, 과일 주스와는 같이 먹지 않아요"],
+   ["코메키나","조건부 사요","콧물과 코막힘을 한 번에 잡아요. 다만 벨라돈나가 있어 입이 마를 수 있고 졸릴 수도 있어요. 카페인이 있어 늦은 밤엔 피해요"],
+   ["클라리틴정","사요","하루 한 알, 알이 작아서 알약 못 삼키는 분들이 찾아요"]]],
+  ["src","약사 개인의 경험과 의견이에요. 증상과 체질에 따라 맞는 약이 다르니 약사와 상담하세요. 광고 아니에요."]
+ ]},
+{id:"berberine", cat:"혈당·체중", date:"2026.6", min:6,
+ title:"베르베린, 먹기 전에 알아야 할 것 (효과·부작용·복용법)",
+ sum:"혈당 근거가 좋은 성분이에요. 대신 임신·수유 중엔 안 되고, 설사·변비가 오면 양을 줄이세요. 저는 3개월 이상 꾸준히 먹고 있어요.",
+ body:[
+  ["p","베르베린은 데이터가 진짜 좋아요. 제2형 당뇨 환자 2,313명(28개 연구)을 모은 메타분석에서 ==공복혈당과 당화혈색소를 낮췄고==, 먹는 혈당약과 비슷한 수준이었어요. 다만 당뇨 환자 연구라 ==당뇨 전단계에 똑같이 적용되는 건 아니에요.=="],
+  ["h","이런 신호가 있다면 관심 가져 보세요"],
+  ["list",["공복혈당 100~125(당뇨 전단계)","밥만 먹으면 졸리고 단 게 계속 당길 때","뱃살, 까만 목·겨드랑이처럼 인슐린저항성 신호가 있을 때","다낭성난소증후군 (연구가 있어요)"]],
+  ["note","증상이 곧 효과는 아니에요","식후 졸림, 까만 목 같은 건 인슐린저항성 신호예요. 베르베린이 이걸 직접 없앤다는 연구는 아니에요."],
+  ["warn","드시면 안 되는 분",["임신부·수유부, 18세 미만","암 치료 중이거나 장기이식 후 면역억제제를 드시는 분","간·신장 수치가 많이 나쁜 분","당뇨약·와파린을 드시는 분은 먼저 상담"]],
+  ["h","부작용과 복용법"],
+  ["list",["가장 흔한 건 설사·변비·더부룩함이에요","제 경험상 불편하면 양을 반으로 줄였다가 괜찮아지면 다시 늘려요","제품 표시 용량대로, 속이 불편하면 식후로","저는 유산균과 시간을 띄워서 먹어요"]],
+  ["note","임신 계획이 있다면","==임신 시도를 시작하기 전에 끊으세요.== 임신 중 안전성 자료가 없어요."],
+  ["link","전체 정리본(노션) 보기", NOTION("24d27b66a38f80e1a379ef3df44c1e3b")],
+  ["src","근거: Liang 2019 Endocrine Journal 메타분석(28개 연구, 2,313명, 제2형 당뇨). 복용량·간격 팁은 제 경험이에요. 드시는 약이 있으면 약사와 상담하세요."]
+ ]}
+];
+
+/* 정리본 자료실: 노션 '아나약사 정리본 모음 배포' */
+const LIB = [
+ ["혈당·체중","마운자로 없이 62kg → 50kg, 제가 지킨 생활습관과 영양제","21f27b66a38f801f94cad48e77395ece"],
+ ["혈당·체중","90%는 놓치는 당뇨 전단계 신호 7가지","21027b66a38f801a9953ceb3f62339c4"],
+ ["혈당·체중","혈당 스파이크 해결 가이드, 약사의 0원 솔루션","21c27b66a38f806a9de1ee2208ea5eb6"],
+ ["혈당·체중","GLP-1을 자연적으로 늘리는 5가지 전략","1f527b66a38f804eab95f76e511c1ec9"],
+ ["혈당·체중","급격히 찐 뱃살의 원인과 해결법","1d627b66a38f8051abb1c6e1cab78560"],
+ ["혈당·체중","약사의 다이어트 처방약 총정리","2ad27b66a38f8007a4c7e88f5edb8ffe"],
+ ["혈당·체중","혈당 낮추고 염증 낮추는 7일 식단","21d27b66a38f803bb079fd79e572bde0"],
+ ["혈당·체중","임상근거 기반 최고의 아침식사 TOP 5","23927b66a38f80bfb9f4cfa084a725c5"],
+ ["장·염증","만성염증 1달 만에 되돌리기","22c27b66a38f80cb8330d8dad069b129"],
+ ["장·염증","장독소 비상신호 6가지와 해결법","1b927b66a38f80da9642d9e18bd368a5"],
+ ["장·염증","직장인 만성피로 뿌리 뽑는 5가지","20f27b66a38f80988fe2e1a38ee318fc"],
+ ["약 상식","코팅제제·서방정 분할금지 약물 정리표","26227b66a38f804eb4b1da94dd467243"],
+ ["약 상식","자몽, 자허블 절대 먹으면 안 되는 사람","1f827b66a38f80049dabf29c4e383819"],
+ ["약 상식","가장 효과적인 영양제 복용 시간","1fa27b66a38f80aba6f3c6b792df84de"],
+ ["약 상식","변기로 가는 마그네슘 이제 그만","1fb27b66a38f80f0a0f1f6d86bb08fc6"],
+ ["약 상식","호갱 안 되는 글루타치온 고르는 법","1ee27b66a38f80c19316e024a24b788d"],
+ ["약 상식","6대 암 초기증상·진행증상 가이드","23327b66a38f80d9a329ee1acd22e0e9"],
+ ["피부","여드름 흉터 종류별 관리법과 약사 꿀템","18a27b66a38f81a39d44f785861ea7b9"],
+ ["피부","약사가 몰래 쓰는 모공삭제템 (2026)","1ac27b66a38f80a6bd37f36dd177e334"],
+ ["피부","농도별 레티놀, 부작용 줄이는 사용법","1ac27b66a38f8049b2cfc0a9b76eb899"],
+ ["피부","피부과 전문의 5인이 말하는 속건조 해결법","31b27b66a38f81879ce2e56519b14a25"],
+ ["피부","깐깐한 약사의 눈가 주름 관리","1a827b66a38f80a4910cdb2b7613bcbc"],
+ ["피부","목주름, 논문 기반 3달 루틴","1e627b66a38f800b81b7d9c8dd417db2"],
+ ["피부","성형·시술 후 붓기 회복 복용 시점표","42827b66a38f817b8debf4952c166896"],
+ ["생활","2025 일본 약국 필수템 10가지","20f27b66a38f80b682d7c9e3689548e6"],
+ ["생활","상처 관리 골든타임 5단계","21827b66a38f80e4b3aadc2666f659d0"]
+].map(([cat,title,id]) => ({cat,title,url:NOTION(id)}));
+
+const VIEWS = ["home","posts","library","promise","community","about"];
+const route = () => { const h = location.hash.slice(1); if (h.startsWith("post-")) return h; return VIEWS.includes(h) ? h : "home"; };
+
+const ROUTINE = [
+ ["아침 공복","한 잔에 타서 마셔요",["유산균","케일","리포좀 비타민C"],["#bfe6d8","#cfe8b8","#fde7a6"]],
+ ["첫 끼","16시간 공복 뒤",["단백질 쉐이크","더 배고프면 마녀스프"],["#f6d7c3","#f6bfd0"]],
+ ["첫 끼 식사 후","",["츄어블 오메가3","비타민D·K2","칼마디","코큐텐 2알","커보텐 2알"],["#fde7a6","#ffffff","#e3d4ff","#f6bfd0","#f9c98a"]],
+ ["저녁 식후","",["마그네슘 300~400mg","베르베린"],["#bfe6d8","#e3d4ff"]]
+];
+const Strip = () => html`<div class="routine-wrap">
+  <p class="routine-cap">아나약사가 매일 먹는 루틴</p>
+  <div class="routine" tabindex="0" aria-label="아나약사의 하루 복용 루틴">${ROUTINE.map(([t,sub,items,cols],i)=>html`<div class="sachet" key=${t}>
+    <div class="sh"><b>아나약사</b><span>${t}</span></div>
+    ${sub && html`<p class="sub">${sub}</p>`}
+    <ul>${items.map((x,j)=>html`<li key=${x}><i class="pill" style=${{background:cols[j%cols.length],animationDelay:(i*.4+j*.25)+"s"}}></i>${x}</li>`)}</ul>
+  </div>`)}</div>
+  <p class="routine-note">제 몸과 상황에 맞춘 루틴이에요. 드시는 약이 있다면 약사와 상담 후 따라 해 주세요.</p>
+</div>`;
+
+const Card = ({p}) => html`<a class="card" href=${"#post-"+p.id}><span class="tag">${p.cat}</span><h3>${p.title}</h3><p>${p.sum}</p><span class="meta">${p.date} · 읽는 데 ${p.min}분</span></a>`;
+const LibCard = ({l}) => html`<a class="card" href=${l.url} target="_blank" rel="noopener"><span class="tag">${l.cat}</span><h3>${l.title}</h3><span class="meta">노션 정리본 열기 ↗</span></a>`;
+
+const match = (q, ...s) => !q || s.join(" ").toLowerCase().includes(q.toLowerCase());
+
+const KakaoBand = () => html`<section class="band"><div class="wrap"><div class="kakao">
+  <div><h2>궁금한 건 카톡으로 물어보세요</h2><p>DM은 놓치는 일이 많아서, 카카오톡 채널 '아나약사에게 물어보세요'로 보내주시면 더 빨리 답해드려요.</p></div>
+  <div class="btns"><a class="btn" href=${KAKAO} target="_blank" rel="noopener">카톡 채널 열기</a><a class="btn ghost" href=${INSTA} target="_blank" rel="noopener">인스타그램 @ana_yaksa</a></div>
+</div></div></section>`;
+
+const Home = ({q,setQ}) => {
+  const posts = POSTS.filter(p=>match(q,p.title,p.sum,p.cat));
+  const libs = LIB.filter(l=>match(q,l.title,l.cat));
+  return html`<${React.Fragment}>
+  <section class="hero"><div class="wrap">
+    <div class="intro"><div class="txt">
+    <h1>성분표와 논문으로 고르는<br/>약사의 건강 노트</h1>
+    <p class="lead">안녕하세요, 아나약사예요. 저는 뇌하수체 종양으로 호르몬 불균형을 안고 사는 ${YRS}년차 약사예요. 내 몸을 지키려고 남들보다 더 깊이 파고들며 공부했고, 직접 겪은 경험과 공부한 것을 나누고 싶어서 이곳을 만들었어요.</p>
+    <form class="search" role="search" onSubmit=${e=>e.preventDefault()}>
+      <label for="q" style=${{position:"absolute",left:"-9999px"}}>정보글 검색</label>
+      <input id="q" type="search" value=${q} onInput=${e=>setQ(e.target.value)} placeholder="궁금한 성분이나 증상 (예: 생리통, 베르베린)"/>
+    </form>
+    </div><img class="portrait" src="img/profile.jpg" alt="흰 가운을 입은 아나약사 김진아 약사"/></div>
+    <${Strip}/>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="row"><h2>이런 마음으로 씁니다</h2><a href="#about">아나약사 소개 →</a></div>
+    <div class="three">
+      <div><b>나누는 마음으로</b><p>제가 아파 보고 찾아 헤맨 만큼, 같은 고민을 하는 분이 덜 헤매셨으면 해요.</p></div>
+      <div><b>근거로</b><p>광고 문구 말고 성분표, 함량, RCT와 메타분석으로 이야기해요.</p></div>
+      <div><b>직접 겪은 것으로</b><p>제가 먹고 발라보고 효과 본 것, 안 맞았던 것까지 솔직하게요.</p></div>
+      </div>
+  </div></section>
+  <section class="band" style=${{paddingTop:0}}><div class="wrap">
+    <div class="row"><h2>${q ? `'${q}' 정보글` : "최근 정보글"}</h2><a href="#posts">전체 보기 →</a></div>
+    ${posts.length ? html`<div class="cards">${posts.map(p=>html`<${Card} key=${p.id} p=${p}/>`)}</div>` : html`<div class="empty">정보글에는 아직 없어요. 아래 정리본 자료실도 확인해 보세요.</div>`}
+  </div></section>
+  <section class="band" style=${{paddingTop:0}}><div class="wrap">
+    <div class="row"><h2>${q ? `'${q}' 정리본` : "정리본 자료실"}</h2><a href="#library">${LIB.length}개 모두 보기 →</a></div>
+    ${libs.length ? html`<div class="cards">${libs.slice(0, q?12:6).map(l=>html`<${LibCard} key=${l.url} l=${l}/>`)}</div>` : html`<div class="empty">찾는 정리본이 없어요. 카톡으로 물어보시면 정리해 드릴게요.</div>`}
+  </div></section>
+  <section class="band" style=${{paddingTop:0}}><div class="wrap">
+    <div class="row"><h2>숫자로 보는 아나약사</h2><span class="meta">2026.12.7 기준</span></div>
+    <div class="stats">
+      <div><b>6.1만</b><span>인스타그램 팔로워</span></div>
+      <div><b>408개</b><span>인스타그램 게시물</span></div>
+      <div><b>45개</b><span>성분을 검토하고 진행한 공구 제품</span></div>
+      <div><b>${LIB.length}개</b><span>무료로 나눈 노션 정리본</span></div>
+      <div><b>6곳</b><span>제약회사·암 병동·약국 근무지</span></div>
+    </div>
+  </div></section>
+  <section class="band" style=${{paddingTop:0}}><div class="wrap">
+    <div class="row"><h2>팔로워분들이 보내주신 말</h2></div>
+    <${DMSlider} n=${7}/>
+    <p class="meta" style=${{marginTop:"10px"}}>실제 받은 인스타그램 DM과 카카오톡 채널 메시지 캡처예요. 프로필 사진과 이름은 가렸어요. 개인의 경험이며, 무단 사용을 금합니다.</p>
+  </div></section>
+  <${Channels}/>
+  <section class="band"><div class="wrap prose">
+    <div class="row"><h2>아나약사의 궁극적 목표</h2></div>
+    <p>저와 가족에게는 희귀 유전 질환인 다발성 내분비 종양(MEN)이 찾아왔습니다. 같은 병을 가진 분들이 혼자 무서워하지 않도록, 언젠가 <mark>환우와 가족을 돕는 재단을 세우는 것</mark>이 제 꿈입니다.</p>
+    <p>그 꿈을 이루기 전에, 지금 할 수 있는 일부터 시작합니다. 제가 가입해 함께하고 있는 <mark>한국신경내분비종양환우회</mark>를 소개합니다. 고유 질병코드조차 없는 신경내분비암 환우들이 더 나은 치료 환경을 위해 함께 목소리를 내는 곳입니다.</p>
+    <figure style=${{margin:"0 0 14px"}}><img src="img/donate.jpg" alt="한국신경내분비종양환우회 네이버 카페 첫 화면: 후원 계좌와 예금주 한국신경내분비종양환우회" style=${{width:"100%",borderRadius:"14px",border:"1px solid var(--line)"}}/>
+    <figcaption class="meta">한국신경내분비종양환우회 네이버 카페 첫 화면 캡처 (2026.12.7). 후원하시기 전에 카페에서 계좌를 한 번 더 확인해 주세요.</figcaption></figure>
+    <p><a class="btn" href="https://cafe.naver.com/neuroendocrinetumor" target="_blank" rel="noopener">환우회 카페에서 후원하기 ↗</a></p>
+    <p class="meta">아나약사는 후원금을 받거나 관리하지 않습니다. 후원은 환우회로 직접 전달됩니다.</p>
+  </div></section>
+  <${KakaoBand}/>
+  <//>`;
+};
+
+const Filtered = ({title, intro, items, render, cats}) => {
+  const [c,setC] = useState("전체");
+  const list = items.filter(i => c==="전체" || i.cat===c);
+  return html`<section class="band"><div class="wrap">
+    <h1 style=${{marginBottom:"10px"}}>${title}</h1><p style=${{color:"var(--soft)",margin:"0 0 22px"}}>${intro}</p>${title==="정리본 자료실" && html`<p class="copy" style=${{margin:"-8px 0 22px"}}>정리본은 아나약사가 직접 만든 자료예요. 무단 복제·배포·판매를 금하고, 공유는 링크로만 부탁드려요.</p>`}
+    <div class="chips">${["전체",...cats].map(x=>html`<button key=${x} aria-pressed=${c===x} onClick=${()=>setC(x)}>${x}</button>`)}</div>
+    <div class="cards">${list.map(render)}</div>
+  </div></section>`;
+};
+
+const uniq = a => [...new Set(a)];
+
+const hl = t => typeof t!=="string" ? t : t.split(/==(.+?)==/).map((x,i)=>i%2?html`<mark key=${i}>${x}</mark>`:x); // ==단어== → 형광펜
+const DMSlider = ({n}) => {
+  const ref = React.useRef(null); const [i,setI] = React.useState(0);
+  const go = d => { const el=ref.current; const k=Math.max(0,Math.min(n-1,i+d)); el.children[k].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"}); };
+  const onScroll = () => { const el=ref.current; const w=el.children[0].offsetWidth+16; setI(Math.round(el.scrollLeft/w)); };
+  return html`<div class="slider" role="region" aria-label="팔로워분들이 보내주신 메시지, 화살표로 넘겨 보세요">
+    <div class="track" ref=${ref} onScroll=${onScroll}>${Array.from({length:n},(_,k)=>html`<figure key=${k} class="slide"><img src=${"img/dm"+(k+1)+".jpg"} alt=${"팔로워분이 보낸 감사 메시지 "+(k+1)+", 프로필 사진과 이름은 가림"} loading="lazy"/></figure>`)}</div>
+    <div class="ctrl">
+      <button class="arrow" onClick=${()=>go(-1)} disabled=${i<=0} aria-label="이전 메시지">‹</button>
+      <span class="count" aria-live="polite"><b>${i+1}</b> / ${n}</span>
+      <button class="arrow" onClick=${()=>go(1)} disabled=${i>=n-1} aria-label="다음 메시지">›</button>
+    </div>
+  </div>`;
+};
+const Block = ({b}) => {
+  const [k,a,c] = b;
+  if (k==="q") return html`<p class="q">${hl(a)}</p>`;
+  if (k==="p") return html`<p>${hl(a)}</p>`;
+  if (k==="h") return html`<h2>${a}</h2>`;
+  if (k==="list") return html`<ul>${a.map((x,i)=>html`<li key=${i}>${hl(x)}</li>`)}</ul>`;
+  if (k==="note") return html`<div class="note"><b>${a}</b>${hl(c)}</div>`;
+  if (k==="warn") return html`<div class="warn"><b>${a}</b><ul>${c.map((x,i)=>html`<li key=${i}>${hl(x)}</li>`)}</ul></div>`;
+  if (k==="box") return html`<div class="box"><h3>${a}</h3><ul>${c.map((x,i)=>html`<li key=${i}>${hl(x)}</li>`)}</ul></div>`;
+  if (k==="src") return html`<p class="src">${a}</p>`;
+  if (k==="link") return html`<p><a class="btn" href=${c} target="_blank" rel="noopener">${a} ↗</a></p>`;
+  if (k==="table") return html`<div class="scroll"><table class="stack"><thead><tr>${a.map(h=>html`<th key=${h}>${h}</th>`)}</tr></thead><tbody>${c.map((r,i)=>html`<tr key=${i}>${r.map((v,j)=>html`<td key=${j} data-l=${a[j]} class=${v==="사요"||v==="조건부 사요"?"yes":v==="안 사요"?"no":""}>${hl(v)}</td>`)}</tr>`)}</tbody></table></div>`;
+  return null;
+};
+
+const Post = ({id}) => {
+  const p = POSTS.find(x=>"post-"+x.id===id);
+  if (!p) return html`<section class="band"><div class="wrap"><div class="empty">글을 찾을 수 없어요. <a href="#posts">정보글 목록으로</a></div></div></section>`;
+  const more = POSTS.filter(x=>x.id!==p.id).slice(0,3);
+  return html`<${React.Fragment}>
+  <section class="band"><article>
+    <p class="tagline"><a href="#posts">← 정보글 목록</a> · ${p.cat} · ${p.date} · 읽는 데 ${p.min}분</p>
+    <h1>${p.title}</h1>
+    <p class="checked">✓ 2026.12.7 확인 · 약학정보원·의약품안전나라·논문 원문과 두 번 대조했어요</p>
+    <div class="sum">${p.sum}</div>
+    ${p.body.map((b,i)=>html`<${Block} key=${i} b=${b}/>`)}
+    <p class="copy">이 글은 아나약사가 직접 공부하고 정리한 글이에요. 무단 복제·캡처 재게시·배포를 금합니다. 공유는 출처(아나약사 홈페이지)를 밝히고 링크로 해 주세요.</p>
+  </article></section>
+  <section class="band" style=${{paddingTop:0}}><div class="wrap"><div class="row"><h2>다른 정보글</h2><a href="#posts">전체 보기 →</a></div><div class="cards">${more.map(m=>html`<${Card} key=${m.id} p=${m}/>`)}</div></div></section>
+  <${KakaoBand}/>
+  <//>`;
+};
+
+const Community = () => html`<${React.Fragment}><section class="band"><div class="wrap" style=${{maxWidth:"820px"}}>
+  <h1 style=${{marginBottom:"12px"}}>약사에게 물어보세요</h1>
+  <p>성분표, 영양제 같이 먹어도 되는지, 지금 먹는 약이 맞는지. 궁금한 건 카카오톡 채널로 보내주세요. 좋은 질문은 다음 영상과 정보글이 돼요.</p>
+  <div class="three" style=${{margin:"24px 0"}}>
+    <div><b>영양제 상담</b><p>같이 먹어도 되는지, 언제 먹는지, 얼마나 먹는지</p></div>
+    <div><b>약국 약 고르기</b><p>증상을 말해주시면 맞는 성분부터 알려드려요</p></div>
+    <div><b>공구 제품 문의</b><p>진행 중인 공동구매 제품 성분과 복용법</p></div>
+  </div>
+  <div class="warn"><b>먼저 알아두세요</b><ul><li>진단과 처방은 해드릴 수 없어요. 드시는 약이 있으면 처방받은 병원이나 약국에 먼저 물어보세요.</li><li>개인정보는 꼭 필요한 만큼만 보내주세요.</li></ul></div>
+</div></section><${KakaoBand}/><//>`;
+
+const About = () => html`<section class="band"><div class="wrap about">
+  <div class="prose">
+    <div class="me" style=${{marginBottom:"20px"}}><img src="img/profile.jpg" alt="아나약사 김진아 약사"/><h1>안녕하세요,<br/>아나약사예요</h1></div>
+    <p>저는 뇌하수체 종양이 있어서 호르몬이 불균형한 몸으로 살고 있어요. 호르몬이 흔들리니 만성염증, 인슐린저항성, 체중까지 하나씩 따라왔어요.</p>
+    <p>약사인데도 내 몸 하나 지키기가 쉽지 않았어요. 그래서 <mark>남들보다 더 깊이 파고들었어요.</mark> 논문을 찾아 읽고, 직접 먹어 보고, 안 맞으면 바꿔 보면서요. 그렇게 마운자로 없이 62kg에서 50kg까지 왔어요.</p>
+    <p>이 공간은 결국 <mark>나누고 싶은 마음</mark>에서 시작했어요. 제가 직접 겪은 경험과 공부한 것을 바탕으로, 같은 고민을 하는 분이 덜 헤매셨으면 좋겠어요.</p>
+    <p><a class="btn" href=${LIB[0].url} target="_blank" rel="noopener">62kg → 50kg 정리본 보기 ↗</a></p>
+    <h2 style=${{margin:"36px 0 12px"}}>제 이야기</h2>
+    <ol class="story">
+      <li><b>약대생 때</b>면역학 지도 교수님 밑에서 공부했어요. 다발성 내분비 종양(MEN)은 교과서로만 보던 병이었어요.</li>
+      <li><b>병원 실습</b>MEN을 가진 환자분들의 기록을 보면서 정말 많이 공부했어요.</li>
+      <li><b>진단</b>그게 제가 될 줄은 몰랐어요. 저와 가족에게 찾아온 희귀 유전자 질환, 뇌하수체 종양까지. 처음엔 진짜 무서웠어요.</li>
+      <li><b>평생 숙제</b>인슐린저항성 관리, 위산 자극 줄이기, 칼슘 수치 확인, 스트레스 관리. 평생 챙겨야 하는 네 가지가 생겼어요.</li>
+      <li><b>지금</b>아직은 영양제와 생활습관으로 관리할 수 있어서, 공부한 대로 하나씩 해 보며 마운자로 없이 62kg에서 50kg까지 왔어요.</li>
+      <li><b>그래서</b>약사 공부하길 참 잘했다 싶어요. 나를, 그리고 같은 고민을 가진 분들을 지키라고 한 공부였나 봐요.</li>
+    </ol>
+    <p><a href="https://www.instagram.com/p/DTA0s6fExmL/" target="_blank" rel="noopener">인스타그램에 처음 털어놓은 이야기 보기 ↗</a></p>
+    <h2 style=${{margin:"36px 0 8px"}}>약력</h2>
+    <ul class="career">
+      <li><b>면허</b>보건복지부 약사 면허 (2021)</li>
+      <li><b>제약회사</b>제약회사 근무</li>
+      <li><b>병원</b>암 병동 약사 근무</li>
+      <li><b>약국</b>약국 근무, 지금까지 일한 곳 모두 6곳</li>
+      <li><b>지금</b>인스타그램·틱톡·유튜브에서 약사 정보 콘텐츠, 성분 검토 공동구매</li>
+    </ul>
+    <h2 style=${{margin:"36px 0 12px"}}>약사 면허</h2>
+    <img class="lic" src="img/license.jpg" alt="보건복지부 약사 면허증, 면허번호와 생년월일은 가림"/>
+    <p class="meta" style=${{marginTop:"8px"}}>면허번호와 생년월일은 가렸어요. 무단 사용을 금합니다.</p>
+  </div>
+  <div class="three" style=${{gridTemplateColumns:"minmax(0,1fr)"}}>
+    <div><b>아나약사가 추천하는 기준</b><ol><li>광고 문구보다 성분표와 함량으로 봐요</li><li>RCT·메타분석·가이드라인으로 확인해요</li><li>제가 직접 먹고 발라본 것만 이야기해요</li><li>공동구매도 이 기준을 통과한 제품만 해요</li></ol></div>
+    <div><b>찾아오시는 곳</b><p>${CH.map(([n,h,d,u])=>html`<span key=${n}>${n} <a href=${u} target="_blank" rel="noopener">${h}</a><br/></span>`)}카카오톡 채널 <a href=${KAKAO} target="_blank" rel="noopener">아나약사에게 물어보세요</a></p></div>
+  </div>
+</div></section>`;
+
+const Promise_ = () => html`<section class="band"><div class="wrap prose">
+  <h1 style=${{marginBottom:"16px"}}>광고와 공구, 이렇게 합니다</h1>
+  <p class="lead">공동구매를 하는 약사라서 <mark>더 투명해야 한다</mark>고 생각합니다. 아래 원칙을 지키며, 어긋난 점이 있다면 알려주시기 바랍니다.</p>
+  <h2>공구를 시작한 이유</h2>
+  <p>처음에는 팔로워분들이 <mark>드시고 있는 영양제를 봐 드리는 것</mark>에서 시작했습니다. 성분과 함량을 보면 안타까운 경우가 많아서, 제대로 된 영양제를 하나둘 추천해 드리게 되었습니다.</p>
+  <p>그러다 브랜드에서 연락이 오기 시작했습니다. 기간을 정해 팔로워분들께 더 좋은 가격으로 소개하는 공동구매라는 방식이 있었고, 그렇게 하나둘 진행하게 되었습니다.</p>
+  <p>지금은 <mark>제가 직접 먹고, 가족에게도 권할 수 있는 제품만</mark> 공구로 진행합니다. 그래서 가짓수가 많지는 않습니다. 그래도 찾아 주시는 분들이 점점 많아져서 감사할 따름입니다.</p>
+  <p class="pull">시중의 <mark>과장 광고에 더 이상 현혹되지 않으셨으면</mark> 하는 마음,<br/>그것이 제가 공구를 하는 이유입니다.</p>
+  <h2>공동구매</h2>
+  <ul>
+    <li>성분표, 함량, 원료사, 제형을 먼저 검토하고 <mark>제가 직접 먹어 본 제품만</mark> 진행합니다.</li>
+    <li>공구 제품은 판매에 따른 수익을 받는다는 사실을 숨기지 않습니다.</li>
+    <li>건강기능식품 표시·광고 기준 안에서만 말씀드립니다. <mark>질병을 낫게 한다는 표현은 쓰지 않습니다.</mark></li>
+    <li>임신, 복용 중인 약, 질환이 있는 분께는 먼저 상담을 권합니다.</li>
+  </ul>
+  <h2>광고·협찬</h2>
+  <ul>
+    <li>브랜드에서 비용이나 제품을 받은 콘텐츠는 <mark>맨 앞에 광고·협찬임을 밝힙니다.</mark></li>
+    <li>사요·안사요 시리즈는 <mark>협찬 없이 제 돈으로 사서</mark> 비교합니다.</li>
+  </ul>
+  <h2>정보</h2>
+  <ul>
+    <li>정보글은 약학정보원, 의약품안전나라, 논문 원문과 <mark>두 번 대조</mark>하고 확인한 날짜를 적습니다.</li>
+    <li>제 경험은 경험이라고, 근거는 근거라고 나누어 씁니다.</li>
+    <li>틀린 내용을 알려주시면 바로 고치고, 고친 날짜를 남깁니다.</li>
+  </ul>
+</div></section><${KakaoBand}/>`;
+
+const App = () => {
+  const [v,setV] = useState(route());
+  const [q,setQ] = useState("");
+  useEffect(()=>{ const on=()=>{ setV(route()); window.scrollTo(0,0); }; window.addEventListener("hashchange",on); return ()=>window.removeEventListener("hashchange",on); },[]);
+  const nav = [["posts","정보글"],["library","정리본"],["promise","원칙"],["community","물어보기"],["about","소개"]];
+  const cur = v.startsWith("post-") ? "posts" : v;
+  let page;
+  if (v==="posts") page = html`<${Filtered} title="정보글" intro="약국 약과 영양제를 성분과 근거로 골라 드려요." items=${POSTS} cats=${uniq(POSTS.map(p=>p.cat))} render=${p=>html`<${Card} key=${p.id} p=${p}/>`}/>`;
+  else if (v==="library") page = html`<${Filtered} title="정리본 자료실" intro="인스타에서 나눠드렸던 노션 정리본을 한곳에 모았어요. 수시로 업데이트돼요." items=${LIB} cats=${uniq(LIB.map(l=>l.cat))} render=${l=>html`<${LibCard} key=${l.url} l=${l}/>`}/>`;
+  else if (v==="community") page = html`<${Community}/>`;
+  else if (v==="about") page = html`<${About}/>`;
+  else if (v==="promise") page = html`<${Promise_}/>`;
+  else if (v.startsWith("post-")) page = html`<${Post} id=${v}/>`;
+  else page = html`<${Home} q=${q} setQ=${setQ}/>`;
+  return html`<${React.Fragment}>
+    <header class="top"><div class="wrap bar"><a class="logo" href="#home"><img src="img/avatar.jpg" alt=""/>아나약사</a>
+      <nav class="menu" aria-label="주요 메뉴">${nav.map(([h,t])=>html`<a key=${h} href=${"#"+h} aria-current=${cur===h?"page":undefined}>${t}</a>`)}</nav></div></header>
+    <main>${page}</main>
+    <footer><div class="wrap"><span>© 2026 아나약사 김진아. All rights reserved.<br/>이 사이트의 글·사진·루틴·정리본은 아나약사가 직접 쓰고 만든 것이에요. 무단 복제, 캡처 재게시, 배포, 상업적 이용과 2차 가공을 금합니다. 공유는 출처를 밝히고 링크로만 해 주세요.<br/>약사 개인의 경험과 공부를 담은 정보로, 진단·처방을 대신하지 않아요.</span><span>${CH.slice(0,3).map(([n,h,d,u])=>html`<${React.Fragment} key=${n}><a href=${u} target="_blank" rel="noopener">${n}</a> · <//>`)}<a href=${KAKAO} target="_blank" rel="noopener">카톡 채널</a></span></div></footer>
+  <//>`;
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>

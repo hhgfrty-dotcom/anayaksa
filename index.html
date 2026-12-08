@@ -193,6 +193,7 @@ const Channels = () => html`<section class="band" style=${{paddingTop:0}}><div c
 /* 정보글: 옵시디언 대본을 글로 옮김 */
 const POSTS = [
 {id:"top3", cat:"영양제 고르기", date:"2026.12.8", min:4,
+ checked:"2026.12.8 확인 · 논문 원문·식약처 기준·오리건주립대 자료와 대조했어요",
  title:"늙기 싫으면 먹는 오래 검증된 영양제 TOP3, 이렇게 고르세요",
  sum:"비타민D는 D3·하루 총 4,000IU 이하·K2 함께면 금상첨화, 오메가3는 순도 75~80%·원료사, 코큐텐은 하루 90~100mg·유비퀴논이어도 충분. 논문 근거와 제가 실제로 고르는 기준을 같이 모았어요.",
  body:[
@@ -455,7 +456,7 @@ const Post = ({id}) => {
   <section class="band"><article>
     <p class="tagline"><a href="#posts">← 정보글 목록</a> · ${p.cat} · ${p.date} · 읽는 데 ${p.min}분</p>
     <h1>${p.title}</h1>
-    <p class="checked">✓ 2026.12.7 확인 · 약학정보원·의약품안전나라·논문 원문과 두 번 대조했어요</p>
+    <p class="checked">✓ ${p.checked || "2026.12.7 확인 · 약학정보원·의약품안전나라·논문 원문과 두 번 대조했어요"}</p>
     <div class="sum">${p.sum}</div>
     ${p.body.map((b,i)=>html`<${Block} key=${i} b=${b}/>`)}
     <p class="copy">이 글은 아나약사가 직접 공부하고 정리한 글이에요. 무단 복제·캡처 재게시·배포를 금합니다. 공유는 출처(아나약사 홈페이지)를 밝히고 링크로 해 주세요.</p>
